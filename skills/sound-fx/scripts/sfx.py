@@ -72,44 +72,25 @@ def generate(prompt: str, duration: float = None, output_format: str = "wav",
         print(f"error: API returned HTTP {resp.status_code}: {resp.text}", file=sys.stderr)
         sys.exit(1)
 
-    body = resp.json()
-    code = body.get("code", -1)
-    if code == 429:
-        print("error: Rate limit exceeded. Please wait and retry.", file=sys.stderr)
-        sys.exit(1)
-    if code == 401:
-        print("error: Invalid or missing API key.", file=sys.stderr)
-        sys.exit(1)
-    if code != 0:
-        print(f"error: API error code={code} message={body.get('message', '')}", file=sys.stderr)
-        sys.exit(1)
-
-    results = body.get("data", {}).get("results", [])
-    if not results:
-        print("error: No results returned from API", file=sys.stderr)
-        sys.exit(1)
-
-    result = results[0]
-    file_url = result.get("file_url")
-    err = result.get("error")
-    if err or not file_url:
-        print(f"error: Generation failed: {err or 'no file_url'}", file=sys.stderr)
-        sys.exit(1)
-
-    # Download the audio
-    audio_resp = requests.get(file_url, timeout=60)
-    if audio_resp.status_code != 200:
-        print(f"error: Failed to download audio: HTTP {audio_resp.status_code}", file=sys.stderr)
+    # Success returns the audio itself; errors come back as JSON, also with HTTP 200.
+    if resp.headers.get("Content-Type", "").startswith("application/json"):
+        body = resp.json()
+        code = body.get("code", -1)
+        if code == 429:
+            print("error: Rate limit exceeded. Please wait and retry.", file=sys.stderr)
+        elif code == 401:
+            print("error: Invalid or missing API key.", file=sys.stderr)
+        else:
+            print(f"error: API error code={code} message={body.get('message', '')}", file=sys.stderr)
         sys.exit(1)
 
     if out_path is None:
         out_path = Path(f"output.{output_format}")
 
-    out_path.write_bytes(audio_resp.content)
+    out_path.write_bytes(resp.content)
 
-    size_kb = len(audio_resp.content) / 1024
+    size_kb = len(resp.content) / 1024
     print(f"✓ Saved to {out_path} ({size_kb:.0f} KB)")
-    print(f"  URL: {file_url}")
     return out_path
 
 
@@ -126,11 +107,17 @@ Examples:
         """,
     )
 
-    subparsers = parser.add_subparsers(dest="subcommand")
-
-    # config subcommand
-    cfg = subparsers.add_parser("config", help="Configure API key")
-    cfg.add_argument("--set-api-key", metavar="KEY", help="Save API key to ~/.config/noiz/api_key")
+    # config is handled first: argparse subparsers would treat the positional
+    # argument below as an unknown subcommand.
+    if sys.argv[1:2] == ["config"]:
+        cfg = argparse.ArgumentParser(prog=f"{parser.prog} config", description="Configure API key")
+        cfg.add_argument("--set-api-key", metavar="KEY", help="Save API key to ~/.config/noiz/api_key")
+        cfg_args = cfg.parse_args(sys.argv[2:])
+        if cfg_args.set_api_key:
+            save_api_key(cfg_args.set_api_key)
+        else:
+            cfg.print_help()
+        return
 
     # generate (default, no subcommand)
     parser.add_argument("prompt", nargs="?", help="Text description of the sound to generate")
@@ -144,13 +131,6 @@ Examples:
     parser.add_argument("--api-key", default=None, help="Noiz API key (overrides stored key)")
 
     args = parser.parse_args()
-
-    if args.subcommand == "config":
-        if args.set_api_key:
-            save_api_key(args.set_api_key)
-        else:
-            cfg.print_help()
-        return
 
     if not args.prompt:
         parser.print_help()

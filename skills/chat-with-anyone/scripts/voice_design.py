@@ -13,7 +13,8 @@ from typing import Optional
 
 import requests
 
-NOIZ_KEY_FILE = Path.home() / ".noiz_api_key"
+NOIZ_KEY_FILE = Path.home() / ".config" / "noiz" / "api_key"
+_LEGACY_KEY_FILE = Path.home() / ".noiz_api_key"
 DEFAULT_BASE_URL = "https://noiz.ai/v1"
 
 
@@ -38,10 +39,11 @@ def load_api_key() -> Optional[str]:
     env_key = os.environ.get("NOIZ_API_KEY", "")
     if env_key:
         return normalize_api_key_base64(env_key)
-    if NOIZ_KEY_FILE.exists():
-        raw = NOIZ_KEY_FILE.read_text(encoding="utf-8").strip()
-        if raw:
-            return normalize_api_key_base64(raw)
+    for key_file in (NOIZ_KEY_FILE, _LEGACY_KEY_FILE):
+        if key_file.exists():
+            raw = key_file.read_text(encoding="utf-8").strip()
+            if raw:
+                return normalize_api_key_base64(raw)
     return None
 
 
@@ -77,7 +79,7 @@ def voice_design(
     try:
         resp = requests.post(
             url,
-            headers={"Authorization": api_key},
+            headers={"Authorization": api_key, "X-Noiz-Client": "skill-chat-with-anyone"},
             data=data,
             files=files,
             timeout=timeout,

@@ -63,7 +63,7 @@ def generate(prompt: str, duration: float = None, output_format: str = "wav",
 
     resp = requests.post(
         f"{API_BASE}/text-to-sound",
-        headers={"Authorization": key},
+        headers={"Authorization": key, "X-Noiz-Client": "skill-sound-fx"},
         data=data,
         timeout=120,
     )

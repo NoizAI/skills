@@ -85,10 +85,10 @@ https://github.com/user-attachments/assets/0d3b8af9-2288-4a63-9246-2748ed232b0e
 为获得最佳体验（更快、支持情绪控制、音色克隆），请从 [developers.noiz.ai/api-keys](https://developers.noiz.ai/api-keys) 获取 API key：
 
 ```bash
-bash skills/tts/scripts/tts.sh config --set-api-key YOUR_KEY
+python3 skills/tts/scripts/tts.py config --set-api-key YOUR_KEY
 ```
 
-Key 会持久化到 `~/.noiz_api_key` 并自动加载。也可以传 `--backend kokoro` 使用本地 Kokoro 后端。
+Key 会持久化到 `~/.config/noiz/api_key` 并自动加载。也可以传 `--backend kokoro` 使用本地 Kokoro 后端。
 
 ## 贡献说明
 

@@ -203,7 +203,11 @@ def _noiz_emotion_enhance(
 
     resp = requests.post(
         f"{base_url.rstrip('/')}/emotion-enhance",
-        headers={"Authorization": api_key, "Content-Type": "application/json"},
+        headers={
+            "Authorization": api_key,
+            "Content-Type": "application/json",
+            "X-Noiz-Client": "skill-tts",
+        },
         json={"text": text},
         timeout=timeout,
     )
@@ -285,7 +289,7 @@ def _noiz_tts(
 
     try:
         resp = requests.post(
-            url, headers={"Authorization": api_key},
+            url, headers={"Authorization": api_key, "X-Noiz-Client": "skill-tts"},
             data=payload, files=files, timeout=timeout,
         )
     finally:

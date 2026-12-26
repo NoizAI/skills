@@ -88,7 +88,7 @@ def transcribe(audio_path: Path, language: str = None, api_key: str = None,
 
         resp = requests.post(
             f"{API_BASE}/speech-to-text",
-            headers={"Authorization": key},
+            headers={"Authorization": key, "X-Noiz-Client": "skill-speech-to-text"},
             files=files,
             data=data,
             timeout=300,

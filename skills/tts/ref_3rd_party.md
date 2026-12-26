@@ -1,17 +1,17 @@
 # Third-Party Voice Delivery Reference
 
-This skill now keeps third-party integration outside `tts.sh`.
+This skill now keeps third-party integration outside `tts.py`.
 
 Recommended flow:
 
-1. Use `tts.sh speak` to generate voice audio in `opus` (or `ogg` alias).
+1. Use `tts.py speak` to generate voice audio in `opus` (or `ogg` alias).
 2. Upload/send the generated file with each platform's official API.
 
 ## 1) Generate voice audio
 
 ```bash
 # Opus output
-bash skills/tts/scripts/tts.sh speak -t "Hello world" --format opus -o voice.opus
+python3 skills/tts/scripts/tts.py speak -t "Hello world" --format opus -o voice.opus
 
 ```
 

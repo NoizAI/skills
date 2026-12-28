@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NoizAI/noiz",
+  "title": "Noiz MCP",
+  "description": "Generate speech, sound effects and music, clone voices and transcribe audio with Noiz.",
+  "websiteUrl": "https://developers.noiz.ai/",
+  "version": "1.0.0",
+  "remotes": [{"type":"streamable-http","url":"https://noiz.ai/v1/mcp"}]
+}

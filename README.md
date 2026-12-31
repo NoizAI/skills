@@ -3,7 +3,20 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-Central repository for managing Skills to "human" vibe-talking.
+Add natural speech to your AI assistant with skills, hosted **Voice MCP**, or **speech, voice cloning, emotion and sound effects APIs** from [Noiz](https://developers.noiz.ai/?utm_source=github_skills).
+
+## Connect via Hosted Voice MCP (Claude Code, Cursor, Codex, VS Code)
+
+Connect to Noiz with OAuth 2.1 to synthesize speech, clone voices, create sound effects and transcribe audio without a local server or API key. Run this command in Claude Code.
+
+```bash
+claude mcp add --transport http noiz https://noiz.ai/v1/mcp
+```
+
+- **10,000 free characters included** on every new account — no credit card required.
+- **Step-by-step setup (Cursor 1-click, Claude Code, Codex, Claude Desktop, VS Code)**: [developers.noiz.ai/guides/voice-mcp](https://developers.noiz.ai/guides/voice-mcp?utm_source=github_skills)
+- **Pricing & free tier**: [developers.noiz.ai/guides/tts-pricing](https://developers.noiz.ai/guides/tts-pricing?utm_source=github_skills) ($1 Starter Pack, standalone credit packs from $5, tiered pay-as-you-go pricing)
+- **Voice cloning & emotion TTS API**: [developers.noiz.ai/guides/voice-cloning-emotion-tts](https://developers.noiz.ai/guides/voice-cloning-emotion-tts?utm_source=github_skills) · [API Docs](https://developers.noiz.ai/docs/api-documentation.html?utm_source=github_skills) · [llms.txt](https://developers.noiz.ai/llms.txt?utm_source=github_skills)
 
 ## Install with `npx skills add`
 
@@ -88,20 +101,23 @@ https://github.com/user-attachments/assets/0d3b8af9-2288-4a63-9246-2748ed232b0e
 
 ## Noiz API Key (recommended)
 
-For the best experience (faster, emotion control, voice cloning), get your API key from [developers.noiz.ai/api-keys](https://developers.noiz.ai/api-keys):
+For the best experience (faster synthesis, emotion control, instant voice cloning), create a free API key at [developers.noiz.ai/api-keys](https://developers.noiz.ai/api-keys?utm_source=github_skills) (**10,000 free characters included, no credit card required**):
 
 ```bash
-bash skills/tts/scripts/tts.sh config --set-api-key YOUR_KEY
+export NOIZ_API_KEY="your_api_key_here"
+python3 skills/tts/scripts/tts.py config --set-api-key "$NOIZ_API_KEY"
 ```
 
-The key is persisted to `~/.noiz_api_key` and loaded automatically. Alternatively, pass `--backend kokoro` to use the local Kokoro backend.
+The key is persisted to `~/.config/noiz/api_key` and loaded automatically. Alternatively, pass `--backend kokoro` to use the local Kokoro backend.
+
+Looking for standalone Python, Node.js, cURL, Kotlin, C#, or **LiveKit Agents** voice integrations? See [NoizAI/noizAPIExamples](https://github.com/NoizAI/noizAPIExamples).
 
 ## Contributing
 
 For skill authoring rules, directory conventions, and PR guidance, see `CONTRIBUTING.md`.
 
 ## Feedback & Discussion
-[Join discord](https://discord.gg/kKqKnmCCPq)
+[Join Developer Discord](https://discord.gg/Qy7rDUBfWJ)
 
 ## Project Trends
 

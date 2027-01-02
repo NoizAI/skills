@@ -7,6 +7,8 @@ Add natural speech to your AI assistant with skills, hosted **Voice MCP**, or **
 
 ## Connect via Hosted Voice MCP (Claude Code, Cursor, Codex, VS Code)
 
+[![Noiz AI MCP connector](https://glama.ai/mcp/connectors/io.github.NoizAI/noiz/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.NoizAI/noiz)
+
 Connect to Noiz with OAuth 2.1 to synthesize speech, clone voices, create sound effects and transcribe audio without a local server or API key. Run this command in Claude Code.
 
 ```bash

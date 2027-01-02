@@ -3,7 +3,20 @@
 
 [English](./README.md) | 简体中文
 
-用于集中管理 Skills 的仓库，专注于打造更"像人"的语音对话体验。
+用 [Noiz](https://developers.noiz.ai/?utm_source=github_skills) 的技能、托管 Voice MCP 或语音 API，为智能体添加语音合成、音色克隆、情绪控制和音效生成功能。
+
+## 一键接入托管 Voice MCP（Claude Code / Cursor / Codex / VS Code）
+
+通过 OAuth 2.1 授权即可在编程助手中使用语音工具，无需本地部署或手动配置 API Key。使用 Claude Code 时，执行以下命令。
+
+```bash
+claude mcp add --transport http noiz https://noiz.ai/v1/mcp
+```
+
+- **新账号自带 10,000 免费字符**，无需绑卡即可体验。
+- **各客户端配置指南（Cursor 一键安装 / Claude Code / Codex / Claude Desktop / VS Code）**：[developers.noiz.ai/guides/voice-mcp](https://developers.noiz.ai/guides/voice-mcp?utm_source=github_skills)
+- **价格与免费额度说明**：[developers.noiz.ai/guides/tts-pricing](https://developers.noiz.ai/guides/tts-pricing?utm_source=github_skills)（$1 入门包、免会员 $5 起购积分包、按量阶梯计费）
+- **音色克隆与情绪 TTS API 指南**：[developers.noiz.ai/guides/voice-cloning-emotion-tts](https://developers.noiz.ai/guides/voice-cloning-emotion-tts?utm_source=github_skills) · [API 文档](https://developers.noiz.ai/docs/api-documentation.html?utm_source=github_skills) · [llms.txt](https://developers.noiz.ai/llms.txt?utm_source=github_skills)
 
 ## 用 `npx skills add` 安装
 
@@ -82,13 +95,16 @@ https://github.com/user-attachments/assets/0d3b8af9-2288-4a63-9246-2748ed232b0e
 
 ## Noiz API Key（推荐）
 
-为获得最佳体验（更快、支持情绪控制、音色克隆），请从 [developers.noiz.ai/api-keys](https://developers.noiz.ai/api-keys) 获取 API key：
+为获得最佳体验（更快、支持情绪控制、音色克隆），请从 [developers.noiz.ai/api-keys](https://developers.noiz.ai/api-keys?utm_source=github_skills) 获取 API key（**新账号自带 10,000 免费字符，无需绑卡**）：
 
 ```bash
-python3 skills/tts/scripts/tts.py config --set-api-key YOUR_KEY
+export NOIZ_API_KEY="your_api_key_here"
+python3 skills/tts/scripts/tts.py config --set-api-key "$NOIZ_API_KEY"
 ```
 
 Key 会持久化到 `~/.config/noiz/api_key` 并自动加载。也可以传 `--backend kokoro` 使用本地 Kokoro 后端。
+
+需要独立的 Python / Node.js / cURL / Kotlin / C# / **LiveKit Agents** 语音接入示例，请见 [NoizAI/noizAPIExamples](https://github.com/NoizAI/noizAPIExamples)。
 
 ## 贡献说明
 
@@ -96,6 +112,9 @@ Key 会持久化到 `~/.config/noiz/api_key` 并自动加载。也可以传 `--b
 
 
 ## 问题和讨论
+
+[加入开发者 Discord](https://discord.gg/Qy7rDUBfWJ)
+
 ![d986f4796145eb56bfad7e5d6b83f123](https://github.com/user-attachments/assets/36ad064f-2bd5-4bae-ae45-dec3fd7471b6)
 
 ## 项目趋势

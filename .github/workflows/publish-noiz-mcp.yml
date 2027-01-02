@@ -1,0 +1,27 @@
+name: Publish Noiz MCP
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: noiz-mcp-registry-publish
+jobs:
+  publish:
+    if: github.repository == 'NoizAI/skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Verify and publish remote endpoint
+        working-directory: mcp-registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -e '.name == "io.github.NoizAI/noiz" and .remotes == [{"type":"streamable-http","url":"https://noiz.ai/v1/mcp"}] and (has("packages") | not)' server.json
+          curl -fsSL --retry 2 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.46/mcp-publisher_linux_amd64.tar.gz -o publisher.tgz
+          echo '545bee2f878d50c13eab426768d32d19c758e16be71a66a16ff26f5cc04c7508  publisher.tgz' | sha256sum -c -
+          tar xzf publisher.tgz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

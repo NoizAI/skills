@@ -41,7 +41,11 @@ def call_emotion_enhance(
 
     resp = requests.post(
         f"{base_url.rstrip('/')}/emotion-enhance",
-        headers={"Authorization": api_key, "Content-Type": "application/json"},
+        headers={
+            "Authorization": api_key,
+            "Content-Type": "application/json",
+            "X-Noiz-Client": "skill-tts",
+        },
         json={"text": text},
         timeout=timeout,
     )
@@ -112,7 +116,7 @@ def synthesize(
     try:
         resp = requests.post(
             url,
-            headers={"Authorization": api_key},
+            headers={"Authorization": api_key, "X-Noiz-Client": "skill-tts"},
             data=data,
             files=files,
             timeout=timeout,

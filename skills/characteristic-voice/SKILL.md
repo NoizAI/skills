@@ -13,7 +13,7 @@ Make your AI agent sound like a real companion — one who sighs, laughs, hesita
 |---|---|---|
 | `NOIZ_API_KEY` | **Yes** if using Noiz backend | API key from [developers.noiz.ai](https://developers.noiz.ai/api-keys). Not needed if using the local Kokoro backend. |
 
-The script saves a normalised copy of the key to `~/.noiz_api_key` (mode 600) for convenience. To set it:
+The script saves a normalised copy of the key to `~/.config/noiz/api_key` (mode 600), shared with the other Noiz skills. A key already saved in `~/.noiz_api_key` still works. To set it:
 
 ```bash
 bash skills/characteristic-voice/scripts/speak.sh config --set-api-key YOUR_KEY

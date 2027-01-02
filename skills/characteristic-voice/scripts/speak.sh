@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-NOIZ_KEY_FILE="$HOME/.noiz_api_key"
+NOIZ_KEY_FILE="$HOME/.config/noiz/api_key"
+NOIZ_LEGACY_KEY_FILE="$HOME/.noiz_api_key"
 NOIZ_BASE_URL="https://noiz.ai/v1"
 
 usage() {
@@ -61,8 +62,10 @@ load_api_key() {
     export NOIZ_API_KEY
     return 0
   fi
-  if [[ -f "$NOIZ_KEY_FILE" ]]; then
-    NOIZ_API_KEY="$(tr -d '[:space:]' < "$NOIZ_KEY_FILE")"
+  local key_file="$NOIZ_KEY_FILE"
+  [[ -f "$key_file" ]] || key_file="$NOIZ_LEGACY_KEY_FILE"
+  if [[ -f "$key_file" ]]; then
+    NOIZ_API_KEY="$(tr -d '[:space:]' < "$key_file")"
     NOIZ_API_KEY="$(normalize_api_key_base64 "$NOIZ_API_KEY")"
     export NOIZ_API_KEY
     [[ -n "$NOIZ_API_KEY" ]] && return 0
@@ -73,6 +76,7 @@ load_api_key() {
 save_api_key() {
   local normalized
   normalized="$(normalize_api_key_base64 "$1")"
+  mkdir -p -m 700 "$(dirname "$NOIZ_KEY_FILE")"
   printf '%s' "$normalized" > "$NOIZ_KEY_FILE"
   chmod 600 "$NOIZ_KEY_FILE"
 }
@@ -194,6 +198,7 @@ noiz_tts() {
 
   local curl_args=(curl -sS -X POST
     -H "Authorization: ${api_key}"
+    -H "X-Noiz-Client: skill-characteristic-voice"
     -o "$output"
     -w "%{http_code}"
     -F "text=$text"

@@ -88,7 +88,7 @@ def transcribe(audio_path: Path, language: str = None, api_key: str = None,
 
         resp = requests.post(
             f"{API_BASE}/speech-to-text",
-            headers={"Authorization": key},
+            headers={"Authorization": key, "X-Noiz-Client": "skill-speech-to-text"},
             files=files,
             data=data,
             timeout=300,
@@ -145,11 +145,17 @@ Examples:
         """,
     )
 
-    subparsers = parser.add_subparsers(dest="subcommand")
-
-    # config subcommand
-    cfg = subparsers.add_parser("config", help="Configure API key")
-    cfg.add_argument("--set-api-key", metavar="KEY", help="Save API key to ~/.config/noiz/api_key")
+    # config is handled first: argparse subparsers would treat the positional
+    # argument below as an unknown subcommand.
+    if sys.argv[1:2] == ["config"]:
+        cfg = argparse.ArgumentParser(prog=f"{parser.prog} config", description="Configure API key")
+        cfg.add_argument("--set-api-key", metavar="KEY", help="Save API key to ~/.config/noiz/api_key")
+        cfg_args = cfg.parse_args(sys.argv[2:])
+        if cfg_args.set_api_key:
+            save_api_key(cfg_args.set_api_key)
+        else:
+            cfg.print_help()
+        return
 
     # transcribe (default)
     parser.add_argument("file", nargs="?", help="Audio file to transcribe")
@@ -162,13 +168,6 @@ Examples:
     parser.add_argument("--api-key", default=None, help="Noiz API key (overrides stored key)")
 
     args = parser.parse_args()
-
-    if args.subcommand == "config":
-        if args.set_api_key:
-            save_api_key(args.set_api_key)
-        else:
-            cfg.print_help()
-        return
 
     if not args.file:
         parser.print_help()

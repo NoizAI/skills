@@ -148,7 +148,7 @@ This skill performs the following file and network operations at runtime:
 
 - **Credential storage**: When you run `config --set-api-key`, the key is saved to `~/.config/noiz/api_key` (permissions `0600`). The `NOIZ_API_KEY` environment variable is also supported as an alternative.
 - **Legacy key migration**: If `~/.noiz_api_key` exists and `~/.config/noiz/api_key` does not, the key is **copied** (not deleted) to the new location. A message is printed; the old file is left untouched for you to remove manually.
-- **Network calls (Noiz backend)**: Text and optional reference audio are uploaded to `https://noiz.ai/v1/` for synthesis. No data is sent unless you invoke a Noiz command.
+- **Network calls (Noiz backend)**: Text and optional reference audio are uploaded to `https://noiz.ai/v1/` for synthesis. Requests carry an `X-Noiz-Client: skill-tts` header so Noiz can count usage by channel. No data is sent unless you invoke a Noiz command.
 - **Reference audio download**: When `--ref-audio` is a URL, the file is downloaded to a temp file, used for the API call, then deleted. If no voice-id or ref-audio is provided, a default reference audio is downloaded from `storage.googleapis.com` or `noiz.ai`.
 - **Temp files**: Temporary audio/text files may be created during synthesis and are cleaned up after use.
 - **ffmpeg**: Invoked only in timeline `render` mode to assemble the final audio.

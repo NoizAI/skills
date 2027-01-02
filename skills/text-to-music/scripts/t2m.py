@@ -149,7 +149,7 @@ def post(endpoint: str, key: str, data: dict, files: dict = None, timeout: float
     try:
         resp = requests.post(
             f"{API_BASE}{endpoint}",
-            headers={"Authorization": key},
+            headers={"Authorization": key, "X-Noiz-Client": "skill-text-to-music"},
             data=data,
             files=files or None,
             timeout=timeout,
